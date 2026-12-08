@@ -5,13 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beetle Adventure</title>
   <style>
-    body { background: white; color: black; text-align: center; margin: 24px 8px; }
-    h1 { font-size: 32px; }
-    img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        90deg,
+        #dff8ff 0%,
+        #bff3ea 18%,
+        #77edc0 45%,
+        #45d8a6 65%,
+        #3c9dd6 82%,
+        #3557d8 100%
+      );
+    }
+
+    /* pixelated overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.18) 0 22px,
+          rgba(255,255,255,0.00) 22px 44px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.14) 0 22px,
+          rgba(255,255,255,0.00) 22px 44px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(100,255,215,0.14) 0 14px,
+          rgba(65,220,170,0.08) 14px 28px,
+          rgba(60,120,220,0.12) 28px 42px,
+          rgba(255,255,255,0.06) 42px 56px
+        );
+      image-rendering: pixelated;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #111;
+      text-transform: lowercase;
+    }
+
+    img {
+      display: block;
+      max-width: min(100%, 700px);
+      height: auto;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
   </style>
 </head>
 <body>
-  <h1>hello, rachel</h1>
-  <img src="beetle.png" width="500" height="315" alt="Yellow Volkswagen Beetle">
+  <main class="wrap">
+    <h1>hello, rachel</h1>
+    <img src="beetle.png" alt="Yellow Volkswagen Beetle">
+  </main>
 </body>
 </html>
